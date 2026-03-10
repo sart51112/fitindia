@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FitIndia — Your Complete Fitness OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0A0A0A;--s1:#111111;--s2:#181818;--s3:#1F1F1F;
+  --border:#252525;--border2:#2E2E2E;
+  --white:#F2F2F2;--muted:#555;--muted2:#333;
+  --sans:'Barlow',sans-serif;--display:'Barlow Condensed',sans-serif;
+
+  /* SECTION ACCENT COLORS */
+  --acc:#00FF87; /* home - green */
+
+  /* per-section */
+  --calc-acc:#00E5FF;    /* calculators - cyan */
+  --plan-acc:#FF6B35;    /* plans - orange */
+  --lib-acc:#A855F7;     /* library - purple */
+  --track-acc:#22D3EE;   /* tracker - teal */
+  --nutrition-acc:#FFD700; /* nutrition - gold */
+  --fun-acc:#FF3B8B;     /* fun - pink */
+  --info-acc:#00FF87;    /* info - green */
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--white);cursor:none;overflow-x:hidden;}
+
+/* CURSOR */
+.cur{width:10px;height:10px;border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:background 0.3s,box-shadow 0.3s;}
+.cur-ring{width:34px;height:34px;border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,border-color 0.3s,border 0.3s;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(10,10,10,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);}
+.nav-inner{display:flex;align-items:center;padding:0 1.5rem;max-width:1100px;margin:0 auto;}
+.logo{font-family:var(--display);font-size:1.5rem;font-weight:900;letter-spacing:1px;padding:0.9rem 1.2rem 0.9rem 0;border-right:1px solid var(--border2);margin-right:0.5rem;white-space:nowrap;transition:color 0.3s;}
+.nav-tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex:1;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab{padding:1rem 0.9rem;font-size:0.75rem;font-weight:700;color:var(--muted);cursor:none;border:none;background:none;font-family:var(--sans);transition:color 0.2s;white-space:nowrap;border-bottom:2px solid transparent;position:relative;top:1px;text-transform:uppercase;letter-spacing:0.5px;}
+.nav-tab:hover{color:var(--white);}
+.nav-tag{font-size:0.6rem;font-weight:700;padding:0.25rem 0.6rem;border-radius:3px;margin-left:auto;flex-shrink:0;font-family:var(--sans);text-transform:uppercase;letter-spacing:1px;}
+
+/* SECTIONS */
+.section{display:none;max-width:1100px;margin:0 auto;padding:2rem 1.5rem;position:relative;z-index:1;min-height:80vh;}
+.section.active{display:block;}
+
+/* SECTION HEADER */
+.sec-eyebrow{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;margin-bottom:0.5rem;transition:color 0.3s;}
+.sec-title{font-family:var(--display);font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1;margin-bottom:0.5rem;text-transform:uppercase;}
+.sec-desc{font-size:0.88rem;color:var(--muted);max-width:520px;line-height:1.8;margin-bottom:2rem;}
+
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.4rem;}
+.card-title{font-family:var(--display);font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;}
+
+/* FORM */
+.form-row{display:grid;gap:0.8rem;margin-bottom:0.8rem;}
+.form-row.c2{grid-template-columns:1fr 1fr;}
+.form-row.c3{grid-template-columns:1fr 1fr 1fr;}
+.fg{display:flex;flex-direction:column;gap:0.35rem;}
+label{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);}
+input,select{background:var(--s2);border:1.5px solid var(--border2);border-radius:8px;padding:0.6rem 0.85rem;font-family:var(--sans);font-size:0.85rem;color:var(--white);outline:none;width:100%;transition:border-color 0.2s;}
+input::placeholder{color:var(--muted2);}
+textarea{background:var(--s2);border:1.5px solid var(--border2);border-radius:8px;padding:0.7rem;font-family:var(--sans);font-size:0.85rem;color:var(--white);outline:none;width:100%;resize:vertical;min-height:80px;}
+
+/* BTN */
+.btn{border:none;padding:0.7rem 1.6rem;border-radius:8px;font-family:var(--display);font-weight:700;font-size:0.95rem;cursor:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem;text-transform:uppercase;letter-spacing:0.5px;}
+.btn:hover{transform:translateY(-2px);}
+.btn-sm{padding:0.45rem 1rem;font-size:0.8rem;}
+.btn-outline{background:transparent;border:1.5px solid;}
+
+/* RESULT BOX */
+.result-box{border-radius:14px;padding:1.5rem;margin-top:1rem;border:1px solid;}
+.result-big{font-family:var(--display);font-size:3.5rem;font-weight:900;line-height:1;}
+.result-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-top:0.2rem;}
+
+/* GRID */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;}
+
+/* HOME */
+.hero{padding:3rem 0 2rem;position:relative;}
+.hero-tag{font-family:var(--display);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:4px;color:var(--acc);margin-bottom:1rem;}
+.hero h1{font-family:var(--display);font-size:clamp(3rem,8vw,6rem);font-weight:900;line-height:0.95;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero h1 span{color:var(--acc);-webkit-text-stroke:0px;}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:500px;line-height:1.8;margin-bottom:2rem;}
+.section-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1rem;}
+.sec-card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.3rem;cursor:none;transition:all 0.25s;position:relative;overflow:hidden;}
+.sec-card:hover{transform:translateY(-3px);}
+.sc-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;}
+.sc-icon{font-size:2rem;margin-bottom:0.7rem;display:block;}
+.sc-name{font-family:var(--display);font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.3rem;}
+.sc-desc{font-size:0.72rem;color:var(--muted);line-height:1.5;}
+
+/* EXERCISE LIBRARY */
+.lib-cats{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.lib-cat{padding:0.5rem 1.1rem;border-radius:100px;font-size:0.75rem;font-weight:700;cursor:none;transition:all 0.2s;border:1.5px solid var(--border2);color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;background:transparent;}
+.lib-cat.active{color:var(--bg);}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.8rem;max-height:600px;overflow-y:auto;padding-right:0.3rem;}
+.ex-grid::-webkit-scrollbar{width:3px;}
+.ex-grid::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+.ex-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1.1rem;transition:all 0.2s;cursor:none;}
+.ex-card:hover{border-color:var(--lib-acc);background:var(--s2);}
+.ex-name{font-family:var(--display);font-weight:800;font-size:0.95rem;text-transform:uppercase;margin-bottom:0.2rem;}
+.ex-muscle{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--lib-acc);margin-bottom:0.5rem;}
+.ex-desc{font-size:0.75rem;color:var(--muted);line-height:1.6;}
+.ex-meta{display:flex;gap:0.5rem;margin-top:0.6rem;flex-wrap:wrap;}
+.ex-tag{font-size:0.6rem;font-weight:700;text-transform:uppercase;padding:0.2rem 0.5rem;border-radius:3px;background:var(--s3);color:var(--muted);}
+
+/* WORKOUT PLANS */
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.8rem;margin-bottom:1.5rem;}
+.goal-card{background:var(--s1);border:2px solid var(--border);border-radius:12px;padding:1.1rem;cursor:none;transition:all 0.2s;text-align:center;}
+.goal-card.selected{border-color:var(--plan-acc);}
+.gc-icon{font-size:2rem;display:block;margin-bottom:0.5rem;}
+.gc-name{font-family:var(--display);font-weight:800;font-size:0.88rem;text-transform:uppercase;}
+
+.plan-week{display:flex;flex-direction:column;gap:0.6rem;}
+.plan-day{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;display:grid;grid-template-columns:80px 1fr;gap:1rem;align-items:center;}
+.pd-day{font-family:var(--display);font-weight:900;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--plan-acc);}
+.pd-workout{font-weight:600;font-size:0.85rem;}
+.pd-detail{font-size:0.72rem;color:var(--muted);margin-top:0.2rem;}
+
+/* TRACKER */
+.streak-box{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;margin-bottom:1rem;}
+.streak-num{font-family:var(--display);font-size:4rem;font-weight:900;color:var(--track-acc);line-height:1;}
+.streak-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);}
+.log-item{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1rem;display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;margin-bottom:0.5rem;}
+.log-date{font-size:0.68rem;color:var(--muted);}
+
+/* NUTRITION */
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.7rem;max-height:400px;overflow-y:auto;}
+.food-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:0.9rem;cursor:none;transition:border-color 0.2s;}
+.food-card:hover{border-color:var(--nutrition-acc);}
+.food-name{font-weight:700;font-size:0.85rem;margin-bottom:0.2rem;}
+.food-cal{font-family:var(--display);font-size:1.3rem;font-weight:800;color:var(--nutrition-acc);}
+.food-unit{font-size:0.65rem;color:var(--muted);}
+.food-macros{display:flex;gap:0.5rem;margin-top:0.4rem;font-size:0.65rem;color:var(--muted);}
+
+/* QUIZ / FUN */
+.quiz-opt{background:var(--s1);border:1.5px solid var(--border);border-radius:10px;padding:0.85rem 1.1rem;cursor:none;transition:all 0.2s;font-size:0.85rem;color:var(--white);text-align:left;font-family:var(--sans);font-weight:500;width:100%;margin-bottom:0.5rem;display:block;}
+.quiz-opt:hover{border-color:var(--fun-acc);}
+.quiz-opt.selected{border-color:var(--fun-acc);background:rgba(255,59,139,0.08);color:var(--fun-acc);}
+.quiz-progress{height:4px;background:var(--border);border-radius:100px;margin-bottom:1.5rem;overflow:hidden;}
+.quiz-fill{height:100%;border-radius:100px;background:var(--fun-acc);transition:width 0.4s;}
+
+/* MYTH BUSTERS */
+.myth-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:0.8rem;}
+.myth-label{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.4rem;}
+.myth-text{font-weight:700;font-size:0.92rem;margin-bottom:0.5rem;}
+.myth-truth{font-size:0.8rem;color:var(--muted);line-height:1.7;}
+
+/* PROGRESS CHART */
+.progress-chart{display:flex;align-items:flex-end;gap:4px;height:100px;margin:1rem 0;}
+.progress-bar{flex:1;border-radius:3px 3px 0 0;min-width:8px;transition:height 0.5s;}
+.progress-labels{display:flex;gap:4px;font-size:0.6rem;color:var(--muted);}
+.progress-labels span{flex:1;text-align:center;overflow:hidden;}
+
+/* INFO CARDS */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+.info-card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.3rem;}
+.info-icon{font-size:2rem;margin-bottom:0.7rem;}
+.info-title{font-family:var(--display);font-weight:800;font-size:1rem;text-transform:uppercase;margin-bottom:0.5rem;}
+.info-body{font-size:0.78rem;color:var(--muted);line-height:1.8;}
+
+/* MOBILE */
+@media(max-width:768px){
+  .two-col,.three-col,.four-col,.form-row.c2,.form-row.c3{grid-template-columns:1fr;}
+  .section{padding:1.5rem 1rem;}
+  nav{padding:0;}
+  .nav-inner{padding:0 0.8rem;}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo" id="navLogo">Fit<span id="logoAccent">India</span></div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('home')">Home</button>
+      <button class="nav-tab" onclick="showSection('calc')">Calculators</button>
+      <button class="nav-tab" onclick="showSection('plans')">Workout Plans</button>
+      <button class="nav-tab" onclick="showSection('library')">Exercise Library</button>
+      <button class="nav-tab" onclick="showSection('tracker')">Tracker</button>
+      <button class="nav-tab" onclick="showSection('nutrition')">Nutrition</button>
+      <button class="nav-tab" onclick="showSection('fun')">Fun Tools</button>
+      <button class="nav-tab" onclick="showSection('info')">Guides</button>
+    </div>
+    <div class="nav-tag" id="navTag" style="background:rgba(0,255,135,0.1);color:#00FF87;border:1px solid rgba(0,255,135,0.2);">💪 Free Forever</div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="section active" id="sec-home">
+  <div class="hero">
+    <div class="hero-tag">// India's Fitness OS</div>
+    <h1>Train.<br/><span>Eat.</span><br/>Win.</h1>
+    <div class="hero-sub">Everything you need to get fit — calculators, workout plans, an exercise library with 80+ exercises, nutrition tracker, and more. Free forever.</div>
+    <button class="btn" style="background:var(--acc);color:#000;" onclick="showSection('calc')">Get Started →</button>
+  </div>
+  <div class="section-cards">
+    <div class="sec-card" onclick="showSection('calc')" style="border-color:rgba(0,229,255,0.2);">
+      <div class="sc-accent" style="background:var(--calc-acc);"></div>
+      <span class="sc-icon">🧮</span><div class="sc-name" style="color:var(--calc-acc);">Calculators</div>
+      <div class="sc-desc">BMI, calories, water, body fat, ideal weight, 1RM, steps to calories</div>
+    </div>
+    <div class="sec-card" onclick="showSection('plans')" style="border-color:rgba(255,107,53,0.2);">
+      <div class="sc-accent" style="background:var(--plan-acc);"></div>
+      <span class="sc-icon">📋</span><div class="sc-name" style="color:var(--plan-acc);">Workout Plans</div>
+      <div class="sc-desc">Goal-based 7-day plans, warm-up generator, 30-day challenges</div>
+    </div>
+    <div class="sec-card" onclick="showSection('library')" style="border-color:rgba(168,85,247,0.2);">
+      <div class="sc-accent" style="background:var(--lib-acc);"></div>
+      <span class="sc-icon">📚</span><div class="sc-name" style="color:var(--lib-acc);">Exercise Library</div>
+      <div class="sc-desc">80+ exercises — stretching, strength, cardio, athletics, yoga</div>
+    </div>
+    <div class="sec-card" onclick="showSection('tracker')" style="border-color:rgba(34,211,238,0.2);">
+      <div class="sc-accent" style="background:var(--track-acc);"></div>
+      <span class="sc-icon">📊</span><div class="sc-name" style="color:var(--track-acc);">Tracker</div>
+      <div class="sc-desc">Workout log, weight progress, streak counter, rest day planner</div>
+    </div>
+    <div class="sec-card" onclick="showSection('nutrition')" style="border-color:rgba(255,215,0,0.2);">
+      <div class="sc-accent" style="background:var(--nutrition-acc);"></div>
+      <span class="sc-icon">🥗</span><div class="sc-name" style="color:var(--nutrition-acc);">Nutrition</div>
+      <div class="sc-desc">Indian food calorie DB, meal planner, protein calculator</div>
+    </div>
+    <div class="sec-card" onclick="showSection('fun')" style="border-color:rgba(255,59,139,0.2);">
+      <div class="sc-accent" style="background:var(--fun-acc);"></div>
+      <span class="sc-icon">🎯</span><div class="sc-name" style="color:var(--fun-acc);">Fun Tools</div>
+      <div class="sc-desc">Body type quiz, fitness age test, fitness myth busters</div>
+    </div>
+    <div class="sec-card" onclick="showSection('info')" style="border-color:rgba(0,255,135,0.2);">
+      <div class="sc-accent" style="background:var(--info-acc);"></div>
+      <span class="sc-icon">📖</span><div class="sc-name" style="color:var(--info-acc);">Guides</div>
+      <div class="sc-desc">Sleep guide, supplements, injury prevention, cricket fitness</div>
+    </div>
+  </div>
+  <div style="margin-top:2rem;padding:1rem 1.2rem;background:var(--s1);border:1px solid var(--border);border-radius:10px;font-size:0.75rem;color:var(--muted);line-height:1.7;">
+    ⚠️ FitIndia is for general fitness guidance. Consult a doctor before starting any new workout or diet program, especially if you have any medical conditions. © 2025 FitIndia — Made by S.A.R.T
+  </div>
+</div>
+
+<!-- CALCULATORS -->
+<div class="section" id="sec-calc">
+  <div class="sec-eyebrow" style="color:var(--calc-acc);">// Calculators</div>
+  <div class="sec-title">Know Your <span style="color:var(--calc-acc);">Numbers</span></div>
+  <div class="sec-desc">7 science-based calculators to understand your body and set realistic goals.</div>
+
+  <!-- BMI + CALORIES side by side -->
+  <div class="two-col" style="margin-bottom:1.2rem;">
+    <div class="card">
+      <div class="card-title" style="color:var(--calc-acc);">BMI Calculator</div>
+      <div class="form-row c2">
+        <div class="fg"><label>Weight (kg)</label><input type="number" id="bmi-w" placeholder="60"/></div>
+        <div class="fg"><label>Height (cm)</label><input type="number" id="bmi-h" placeholder="170"/></div>
+      </div>
+      <div class="fg" style="margin-bottom:0.8rem;"><label>Age</label><input type="number" id="bmi-age" placeholder="16"/></div>
+      <button class="btn btn-sm" style="background:var(--calc-acc);color:#000;" onclick="calcBMI()">Calculate →</button>
+      <div id="bmi-result" style="display:none;margin-top:1rem;">
+        <div class="result-box" style="border-color:rgba(0,229,255,0.2);background:rgba(0,229,255,0.05);">
+          <div class="result-big" style="color:var(--calc-acc);" id="bmi-val">0</div>
+          <div class="result-label">Your BMI</div>
+          <div style="margin-top:0.8rem;font-size:0.82rem;" id="bmi-cat"></div>
+          <div style="margin-top:0.5rem;font-size:0.75rem;color:var(--muted);" id="bmi-tip"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--calc-acc);">Daily Calorie Calculator</div>
+      <div class="form-row c2">
+        <div class="fg"><label>Weight (kg)</label><input type="number" id="cal-w" placeholder="60"/></div>
+        <div class="fg"><label>Height (cm)</label><input type="number" id="cal-h" placeholder="170"/></div>
+      </div>
+      <div class="form-row c2">
+        <div class="fg"><label>Age</label><input type="number" id="cal-age" placeholder="16"/></div>
+        <div class="fg"><label>Gender</label><select id="cal-gender"><option value="m">Male</option><option value="f">Female</option></select></div>
+      </div>
+      <div class="fg" style="margin-bottom:0.8rem;"><label>Activity Level</label>
+        <select id="cal-act">
+          <option value="1.2">Sedentary (no exercise)</option>
+          <option value="1.375">Light (1-3 days/week)</option>
+          <option value="1.55" selected>Moderate (3-5 days/week)</option>
+          <option value="1.725">Active (6-7 days/week)</option>
+          <option value="1.9">Very Active (athlete)</option>
+        </select>
+      </div>
+      <button class="btn btn-sm" style="background:var(--calc-acc);color:#000;" onclick="calcCalories()">Calculate →</button>
+      <div id="cal-result" style="display:none;margin-top:1rem;">
+        <div class="result-box" style="border-color:rgba(0,229,255,0.2);background:rgba(0,229,255,0.05);">
+          <div class="result-big" style="color:var(--calc-acc);" id="cal-val">0</div>
+          <div class="result-label">Calories / Day (Maintenance)</div>
+          <div style="margin-top:0.6rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;" id="cal-goals"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col" style="margin-bottom:1.2rem;">
+    <!-- WATER -->
+    <div class="card">
+      <div class="card-title" style="color:var(--calc-acc);">💧 Water Intake</div>
+      <div class="fg" style="margin-bottom:0.5rem;"><label>Weight (kg)</label><input type="number" id="water-w" placeholder="60"/></div>
+      <div class="fg" style="margin-bottom:0.8rem;"><label>Activity</label>
+        <select id="water-act"><option value="1">Low</option><option value="1.3" selected>Moderate</option><option value="1.6">High</option></select>
+      </div>
+      <button class="btn btn-sm" style="background:var(--calc-acc);color:#000;" onclick="calcWater()">Calculate</button>
+      <div id="water-result" style="display:none;margin-top:0.8rem;text-align:center;">
+        <div style="font-family:var(--display);font-size:2.5rem;font-weight:900;color:var(--calc-acc);" id="water-val">0</div>
+        <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Litres per day</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;" id="water-glasses"></div>
+      </div>
+    </div>
+    <!-- BODY FAT -->
+    <div class="card">
+      <div class="card-title" style="color:var(--calc-acc);">🔥 Body Fat %</div>
+      <div class="fg" style="margin-bottom:0.5rem;"><label>Gender</label><select id="bf-gender"><option value="m">Male</option><option value="f">Female</option></select></div>
+      <div class="fg" style="margin-bottom:0.5rem;"><label>BMI (calculate above first)</label><input type="number" id="bf-bmi" placeholder="22.5"/></div>
+      <div class="fg" style="margin-bottom:0.8rem;"><label>Age</label><input type="number" id="bf-age" placeholder="16"/></div>
+      <button class="btn btn-sm" style="background:var(--calc-acc);color:#000;" onclick="calcBodyFat()">Calculate</button>
+      <div id="bf-result" style="display:none;margin-top:0.8rem;text-align:center;">
+        <div style="font-family:var(--display);font-size:2.5rem;font-weight:900;color:var(--calc-acc);" id="bf-val">0%</div>
+        <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Estimated Body Fat</div>
+        <div style="font-size:0.75rem;margin-top:0.3rem;" id="bf-cat"></div>
+      </div>
+    </div>
+    <!-- STEPS -->
+    <div class="card">
+      <div class="card-title" style="color:var(--calc-acc);">👟 Steps → Calories</div>
+      <div class="fg" style="margin-bottom:0.5rem;"><label>Steps Today</label><input type="number" id="steps-val" placeholder="8000"/></div>
+      <div class="fg" style="margin-bottom:0.8rem;"><label>Weight (kg)</label><input type="number" id="steps-w" placeholder="60"/></div>
+      <button class="btn btn-sm" style="background:var(--calc-acc);color:#000;" onclick="calcSteps()">Calculate</button>
+      <div id="steps-result" style="display:none;margin-top:0.8rem;text-align:center;">
+        <div style="font-family:var(--display);font-size:2.5rem;font-weight:900;color:var(--calc-acc);" id="steps-cal">0</div>
+        <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Calories Burned</div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;" id="steps-km"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <!-- 1RM -->
+    <div class="card">
+      <div class="card-title" style="color:var(--calc-acc);">🏋️ One Rep Max (1RM)</div>
+      <div class="form-row c2">
+        <div class="fg"><label>Weight Lifted (kg)</label><input type="number" id="orm-w" placeholder="80"/></div>
+        <div class="fg"><label>Reps Completed</label><input type="number" id="orm-r" placeholder="5"/></div>
+      </div>
+      <button class="btn btn-sm" style="background:var(--calc-acc);color:#000;margin-bottom:0.8rem;" onclick="calcORM()">Calculate</button>
+      <div id="orm-result" style="display:none;">
+        <div style="font-family:var(--display);font-size:2.5rem;font-weight:900;color:var(--calc-acc);" id="orm-val">0 kg</div>
+        <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.6rem;">Estimated 1RM</div>
+        <div id="orm-percentages" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.4rem;font-size:0.72rem;"></div>
+      </div>
+    </div>
+    <!-- IDEAL WEIGHT -->
+    <div class="card">
+      <div class="card-title" style="color:var(--calc-acc);">⚖️ Ideal Weight</div>
+      <div class="form-row c2">
+        <div class="fg"><label>Height (cm)</label><input type="number" id="iw-h" placeholder="170"/></div>
+        <div class="fg"><label>Gender</label><select id="iw-gender"><option value="m">Male</option><option value="f">Female</option></select></div>
+      </div>
+      <div class="fg" style="margin-bottom:0.8rem;"><label>Body Frame</label>
+        <select id="iw-frame"><option value="small">Small Frame</option><option value="medium" selected>Medium Frame</option><option value="large">Large Frame</option></select>
+      </div>
+      <button class="btn btn-sm" style="background:var(--calc-acc);color:#000;" onclick="calcIdealWeight()">Calculate</button>
+      <div id="iw-result" style="display:none;margin-top:0.8rem;">
+        <div style="font-family:var(--display);font-size:2.5rem;font-weight:900;color:var(--calc-acc);" id="iw-val">0 kg</div>
+        <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Ideal Weight Range</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;" id="iw-desc"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKOUT PLANS -->
+<div class="section" id="sec-plans">
+  <div class="sec-eyebrow" style="color:var(--plan-acc);">// Workout Plans</div>
+  <div class="sec-title">Train With <span style="color:var(--plan-acc);">Purpose</span></div>
+  <div class="sec-desc">Pick your goal and get a full 7-day workout plan. All home-friendly, no gym required.</div>
+
+  <div class="goal-grid" style="margin-bottom:1.5rem;">
+    <div class="goal-card" onclick="selectGoal(this,'lose')" id="goal-lose"><span class="gc-icon">🔥</span><div class="gc-name">Lose Weight</div></div>
+    <div class="goal-card" onclick="selectGoal(this,'muscle')" id="goal-muscle"><span class="gc-icon">💪</span><div class="gc-name">Build Muscle</div></div>
+    <div class="goal-card" onclick="selectGoal(this,'active')" id="goal-active"><span class="gc-icon">⚡</span><div class="gc-name">Stay Active</div></div>
+    <div class="goal-card" onclick="selectGoal(this,'stamina')" id="goal-stamina"><span class="gc-icon">🏃</span><div class="gc-name">Stamina</div></div>
+    <div class="goal-card" onclick="selectGoal(this,'cricket')" id="goal-cricket"><span class="gc-icon">🏏</span><div class="gc-name">Cricket Fit</div></div>
+  </div>
+
+  <div id="plan-output" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+      <div style="font-family:var(--display);font-size:1.3rem;font-weight:800;text-transform:uppercase;" id="plan-title"></div>
+      <div style="font-size:0.75rem;color:var(--muted);" id="plan-note"></div>
+    </div>
+    <div class="plan-week" id="plan-week"></div>
+
+    <div class="two-col" style="margin-top:1.5rem;">
+      <div class="card">
+        <div class="card-title" style="color:var(--plan-acc);">🔥 Warm-Up (Always Do This)</div>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:2;">
+          ✦ 2 min light jogging in place<br/>
+          ✦ 10x arm circles (forward + backward)<br/>
+          ✦ 10x leg swings each side<br/>
+          ✦ 10x hip circles<br/>
+          ✦ 30s jumping jacks<br/>
+          <span style="color:var(--plan-acc);font-weight:700;">Total: 5–7 minutes</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--plan-acc);">❄️ Cool-Down (Never Skip)</div>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:2;">
+          ✦ 30s standing quad stretch each leg<br/>
+          ✦ 30s hamstring stretch each leg<br/>
+          ✦ 30s chest opener stretch<br/>
+          ✦ 30s child's pose<br/>
+          ✦ 1 min deep breathing<br/>
+          <span style="color:var(--plan-acc);font-weight:700;">Total: 5 minutes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.2rem;">
+      <div class="card-title" style="color:var(--plan-acc);">🏆 30-Day Challenge</div>
+      <div id="challenge-desc" style="font-size:0.82rem;color:var(--muted);line-height:1.8;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXERCISE LIBRARY -->
+<div class="section" id="sec-library">
+  <div class="sec-eyebrow" style="color:var(--lib-acc);">// Exercise Library</div>
+  <div class="sec-title">Every <span style="color:var(--lib-acc);">Exercise</span></div>
+  <div class="sec-desc">80+ exercises organized by category. Tap any exercise to see instructions.</div>
+
+  <div class="lib-cats" id="libCats"></div>
+  <div style="font-size:0.65rem;color:var(--muted);font-family:var(--display);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.7rem;" id="libCount"></div>
+  <div class="ex-grid" id="exGrid"></div>
+</div>
+
+<!-- TRACKER -->
+<div class="section" id="sec-tracker">
+  <div class="sec-eyebrow" style="color:var(--track-acc);">// Tracker</div>
+  <div class="sec-title">Track Your <span style="color:var(--track-acc);">Progress</span></div>
+  <div class="sec-desc">Log workouts, track weight and build a streak. Data stays in your browser.</div>
+
+  <div class="three-col" style="margin-bottom:1.2rem;">
+    <div class="streak-box">
+      <div class="streak-num" id="streakNum">0</div>
+      <div class="streak-label">Day Streak 🔥</div>
+      <div style="font-size:0.72rem;color:var(--muted);margin-top:0.4rem;" id="streakMsg">Log your first workout!</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-family:var(--display);font-size:2.5rem;font-weight:900;color:var(--track-acc);" id="totalWorkouts">0</div>
+      <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;">Total Workouts</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-family:var(--display);font-size:2.5rem;font-weight:900;color:var(--track-acc);" id="thisWeek">0</div>
+      <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;">This Week</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title" style="color:var(--track-acc);">Log a Workout</div>
+        <div class="fg" style="margin-bottom:0.6rem;"><label>Workout Type</label>
+          <select id="log-type">
+            <option>Push Day (Chest, Shoulders, Triceps)</option>
+            <option>Pull Day (Back, Biceps)</option>
+            <option>Leg Day</option>
+            <option>Full Body</option>
+            <option>Cardio / Run</option>
+            <option>Yoga</option>
+            <option>Cricket Practice</option>
+            <option>Rest Day</option>
+            <option>Custom</option>
+          </select>
+        </div>
+        <div class="form-row c2" style="margin-bottom:0.6rem;">
+          <div class="fg"><label>Duration (min)</label><input type="number" id="log-dur" placeholder="45"/></div>
+          <div class="fg"><label>Intensity</label><select id="log-int"><option>Light</option><option selected>Moderate</option><option>Intense</option></select></div>
+        </div>
+        <div class="fg" style="margin-bottom:0.8rem;"><label>Notes (optional)</label><textarea id="log-notes" placeholder="How did it go?" style="min-height:60px;"></textarea></div>
+        <button class="btn btn-sm" style="background:var(--track-acc);color:#000;" onclick="logWorkout()">Log Workout ✓</button>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--track-acc);">Log Weight</div>
+        <div class="form-row c2" style="margin-bottom:0.8rem;">
+          <div class="fg"><label>Weight (kg)</label><input type="number" id="weight-val" placeholder="65.5" step="0.1"/></div>
+          <div class="fg"><label>Date</label><input type="date" id="weight-date"/></div>
+        </div>
+        <button class="btn btn-sm" style="background:var(--track-acc);color:#000;margin-bottom:1rem;" onclick="logWeight()">Save →</button>
+        <div id="weightChart"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <div class="card-title" style="color:var(--track-acc);margin:0;">Recent Workouts</div>
+          <button class="btn btn-outline btn-sm" style="border-color:var(--track-acc);color:var(--track-acc);" onclick="clearLog()">Clear All</button>
+        </div>
+        <div id="workoutLog" style="max-height:400px;overflow-y:auto;">
+          <div style="text-align:center;color:var(--muted);padding:2rem;font-size:0.82rem;">No workouts logged yet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NUTRITION -->
+<div class="section" id="sec-nutrition">
+  <div class="sec-eyebrow" style="color:var(--nutrition-acc);">// Nutrition</div>
+  <div class="sec-title">Eat <span style="color:var(--nutrition-acc);">Smart</span></div>
+  <div class="sec-desc">Indian food calorie database, protein needs calculator and a simple meal planner.</div>
+
+  <div class="two-col" style="margin-bottom:1.2rem;">
+    <div class="card">
+      <div class="card-title" style="color:var(--nutrition-acc);">Protein Calculator</div>
+      <div class="form-row c2" style="margin-bottom:0.6rem;">
+        <div class="fg"><label>Weight (kg)</label><input type="number" id="prot-w" placeholder="65"/></div>
+        <div class="fg"><label>Goal</label>
+          <select id="prot-goal">
+            <option value="1.2">General Health</option>
+            <option value="1.6">Build Muscle</option>
+            <option value="2.0">Serious Athlete</option>
+            <option value="1.0">Lose Weight</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-sm" style="background:var(--nutrition-acc);color:#000;" onclick="calcProtein()">Calculate →</button>
+      <div id="prot-result" style="display:none;margin-top:0.8rem;">
+        <div style="font-family:var(--display);font-size:2.5rem;font-weight:900;color:var(--nutrition-acc);" id="prot-val">0g</div>
+        <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Protein per day</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;line-height:1.7;" id="prot-sources"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--nutrition-acc);">Quick Meal Plan</div>
+      <div class="fg" style="margin-bottom:0.6rem;"><label>Your Daily Calorie Target</label><input type="number" id="mp-cal" placeholder="2000"/></div>
+      <div class="fg" style="margin-bottom:0.8rem;"><label>Diet Type</label>
+        <select id="mp-diet">
+          <option>Vegetarian (Indian)</option>
+          <option>Non-Vegetarian (Indian)</option>
+          <option>Vegan</option>
+        </select>
+      </div>
+      <button class="btn btn-sm" style="background:var(--nutrition-acc);color:#000;" onclick="genMealPlan()">Generate Plan →</button>
+      <div id="mp-result" style="display:none;margin-top:0.8rem;font-size:0.78rem;line-height:1.9;color:var(--muted);" id="mp-plan"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--nutrition-acc);">🇮🇳 Indian Food Calorie Database</div>
+    <input placeholder="Search food... e.g. roti, dal, paneer" id="foodSearch" oninput="filterFood()" style="margin-bottom:1rem;"/>
+    <div class="food-grid" id="foodGrid"></div>
+  </div>
+</div>
+
+<!-- FUN TOOLS -->
+<div class="section" id="sec-fun">
+  <div class="sec-eyebrow" style="color:var(--fun-acc);">// Fun Tools</div>
+  <div class="sec-title">Know <span style="color:var(--fun-acc);">Yourself</span></div>
+  <div class="sec-desc">Body type quiz, fitness age test and common fitness myths — busted.</div>
+
+  <div class="two-col" style="align-items:start;margin-bottom:1.5rem;">
+    <div class="card">
+      <div class="card-title" style="color:var(--fun-acc);">Body Type Quiz</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;line-height:1.7;">Answer 5 quick questions to find your body type — Ectomorph, Mesomorph or Endomorph — and get custom fitness advice.</div>
+      <div class="quiz-progress"><div class="quiz-fill" id="btFill" style="width:0%"></div></div>
+      <div id="btContent"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--fun-acc);">Fitness Age Test</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;line-height:1.7;">Answer questions about your lifestyle and fitness habits. Find out your "fitness age" — how old your body actually is.</div>
+      <div class="quiz-progress"><div class="quiz-fill" id="faFill" style="width:0%"></div></div>
+      <div id="faContent"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--fun-acc);">💥 Fitness Myths — Busted</div>
+    <div id="mythGrid"></div>
+  </div>
+</div>
+
+<!-- INFO / GUIDES -->
+<div class="section" id="sec-info">
+  <div class="sec-eyebrow" style="color:var(--info-acc);">// Guides</div>
+  <div class="sec-title">Train <span style="color:var(--info-acc);">Smarter</span></div>
+  <div class="sec-desc">Essential guides on sleep, supplements, injury prevention and more.</div>
+  <div class="info-grid" id="infoGrid"></div>
+</div>
+
+<footer style="border-top:1px solid var(--border);padding:1.2rem 1.5rem;text-align:center;font-size:0.72rem;color:var(--muted);">
+  © 2025 FitIndia — Made by S.A.R.T &nbsp;·&nbsp; 100% Free &nbsp;·&nbsp; No login &nbsp;·&nbsp; All data stays in your browser
+</footer>
+
+<script>
+// CURSOR — changes color per section
+const cur=document.getElementById('cur'),curRing=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+const sectionColors={home:'#00FF87',calc:'#00E5FF',plans:'#FF6B35',library:'#A855F7',tracker:'#22D3EE',nutrition:'#FFD700',fun:'#FF3B8B',info:'#00FF87'};
+let currentColor='#00FF87';
+
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*0.13;ry+=(my-ry)*0.13;curRing.style.left=rx+'px';curRing.style.top=ry+'px';requestAnimationFrame(loop);})();
+
+function setCursorColor(color){
+  currentColor=color;
+  cur.style.background=color;
+  cur.style.boxShadow=`0 0 10px ${color}`;
+  curRing.style.border=`1.5px solid ${color}55`;
+}
+setCursorColor('#00FF87');
+
+// NAV
+const sectionIds=['home','calc','plans','library','tracker','nutrition','fun','info'];
+const initialized={};
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('.nav-tab')[sectionIds.indexOf(id)]?.classList.add('active');
+  window.scrollTo(0,0);
+  const color=sectionColors[id]||'#00FF87';
+  setCursorColor(color);
+  // update nav accent
+  document.querySelector('.nav-tab.active').style.color=color;
+  document.querySelector('.nav-tab.active').style.borderBottomColor=color;
+  // lazy init
+  if(!initialized[id]){
+    initialized[id]=true;
+    if(id==='library')initLibrary();
+    if(id==='nutrition')initNutrition();
+    if(id==='fun')initFun();
+    if(id==='info')initInfo();
+    if(id==='plans')initPlans();
+  }
+}
+
+// fix tab colors on hover/click
+document.querySelectorAll('.nav-tab').forEach((tab,i)=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-tab').forEach(t=>{t.style.color='';t.style.borderBottomColor='';});
+    const id=sectionIds[i];
+    const color=sectionColors[id]||'#00FF87';
+    tab.style.color=color;tab.style.borderBottomColor=color;
+  });
+});
+
+// ── CALCULATORS ──────────────────────────────────────────────
+function calcBMI(){
+  const w=parseFloat(document.getElementById('bmi-w').value);
+  const h=parseFloat(document.getElementById('bmi-h').value)/100;
+  if(!w||!h)return;
+  const bmi=(w/(h*h)).toFixed(1);
+  let cat,tip,color;
+  if(bmi<18.5){cat='Underweight';tip='Focus on nutrient-dense foods and strength training to gain healthy weight.';color='#22D3EE';}
+  else if(bmi<25){cat='Healthy Weight ✓';tip='You are in a healthy range for Indians. Maintain with regular exercise and balanced diet.';color='#00FF87';}
+  else if(bmi<30){cat='Overweight';tip='Reduce processed foods, increase vegetables and add 30 min cardio daily.';color='#FFD700';}
+  else{cat='Obese';tip='Consult a doctor. Focus on sustainable lifestyle changes, not crash diets.';color='#FF6B35';}
+  document.getElementById('bmi-val').textContent=bmi;
+  document.getElementById('bmi-cat').innerHTML=`<span style="font-weight:700;color:${color};">${cat}</span>`;
+  document.getElementById('bmi-tip').textContent=tip;
+  document.getElementById('bmi-result').style.display='block';
+}
+
+function calcCalories(){
+  const w=parseFloat(document.getElementById('cal-w').value);
+  const h=parseFloat(document.getElementById('cal-h').value);
+  const age=parseFloat(document.getElementById('cal-age').value);
+  const g=document.getElementById('cal-gender').value;
+  const act=parseFloat(document.getElementById('cal-act').value);
+  if(!w||!h||!age)return;
+  let bmr=g==='m'?(10*w)+(6.25*h)-(5*age)+5:(10*w)+(6.25*h)-(5*age)-161;
+  const tdee=Math.round(bmr*act);
+  document.getElementById('cal-val').textContent=tdee;
+  document.getElementById('cal-goals').innerHTML=`
+    <div style="background:var(--s2);border-radius:8px;padding:0.6rem;text-align:center;"><div style="font-family:var(--display);font-weight:800;font-size:1rem;color:#FF6B35;">${tdee-500}</div><div style="font-size:0.6rem;color:var(--muted);">Lose Weight</div></div>
+    <div style="background:var(--s2);border-radius:8px;padding:0.6rem;text-align:center;"><div style="font-family:var(--display);font-weight:800;font-size:1rem;color:#00FF87;">${tdee}</div><div style="font-size:0.6rem;color:var(--muted);">Maintain</div></div>
+    <div style="background:var(--s2);border-radius:8px;padding:0.6rem;text-align:center;"><div style="font-family:var(--display);font-weight:800;font-size:1rem;color:#00E5FF;">${tdee+300}</div><div style="font-size:0.6rem;color:var(--muted);">Build Muscle</div></div>`;
+  document.getElementById('cal-result').style.display='block';
+}
+
+function calcWater(){
+  const w=parseFloat(document.getElementById('water-w').value);
+  const act=parseFloat(document.getElementById('water-act').value);
+  if(!w)return;
+  const litres=(w*0.033*act).toFixed(1);
+  const glasses=Math.round(litres*4);
+  document.getElementById('water-val').textContent=litres;
+  document.getElementById('water-glasses').textContent=`≈ ${glasses} glasses (250ml each)`;
+  document.getElementById('water-result').style.display='block';
+}
+
+function calcBodyFat(){
+  const bmi=parseFloat(document.getElementById('bf-bmi').value);
+  const age=parseFloat(document.getElementById('bf-age').value);
+  const g=document.getElementById('bf-gender').value;
+  if(!bmi||!age)return;
+  const bf=((1.20*bmi)+(0.23*age)-(g==='m'?16.2:5.4)).toFixed(1);
+  let cat,color;
+  if(g==='m'){
+    if(bf<6){cat='Essential Fat';color='#22D3EE';}
+    else if(bf<14){cat='Athletic';color='#00FF87';}
+    else if(bf<18){cat='Fitness';color='#00FF87';}
+    else if(bf<25){cat='Average';color='#FFD700';}
+    else{cat='Above Average';color='#FF6B35';}
+  }else{
+    if(bf<14){cat='Essential Fat';color='#22D3EE';}
+    else if(bf<21){cat='Athletic';color='#00FF87';}
+    else if(bf<25){cat='Fitness';color='#00FF87';}
+    else if(bf<32){cat='Average';color='#FFD700';}
+    else{cat='Above Average';color='#FF6B35';}
+  }
+  document.getElementById('bf-val').textContent=bf+'%';
+  document.getElementById('bf-cat').innerHTML=`<span style="color:${color};font-weight:700;">${cat}</span>`;
+  document.getElementById('bf-result').style.display='block';
+}
+
+function calcSteps(){
+  const steps=parseFloat(document.getElementById('steps-val').value);
+  const w=parseFloat(document.getElementById('steps-w').value);
+  if(!steps||!w)return;
+  const cal=Math.round(steps*0.04*(w/70));
+  const km=(steps*0.000762).toFixed(1);
+  document.getElementById('steps-cal').textContent=cal;
+  document.getElementById('steps-km').textContent=`≈ ${km} km walked`;
+  document.getElementById('steps-result').style.display='block';
+}
+
+function calcORM(){
+  const w=parseFloat(document.getElementById('orm-w').value);
+  const r=parseFloat(document.getElementById('orm-r').value);
+  if(!w||!r)return;
+  const orm=Math.round(w*(1+(r/30)));
+  document.getElementById('orm-val').textContent=orm+' kg';
+  const pcts=[100,95,90,85,80,75,70,65];
+  document.getElementById('orm-percentages').innerHTML=pcts.map(p=>`<div style="background:var(--s2);border-radius:6px;padding:0.4rem;text-align:center;"><div style="font-weight:700;font-size:0.82rem;color:var(--calc-acc);">${Math.round(orm*p/100)}kg</div><div style="font-size:0.6rem;color:var(--muted);">${p}%</div></div>`).join('');
+  document.getElementById('orm-result').style.display='block';
+}
+
+function calcIdealWeight(){
+  const h=parseFloat(document.getElementById('iw-h').value);
+  const g=document.getElementById('iw-gender').value;
+  const frame=document.getElementById('iw-frame').value;
+  if(!h)return;
+  const base=g==='m'?50+(0.9*(h-152.4)):45.5+(0.9*(h-152.4));
+  const adj={small:-2,medium:0,large:3};
+  const iw=(base+adj[frame]).toFixed(1);
+  const low=(base+adj[frame]-2).toFixed(1);
+  const high=(base+adj[frame]+3).toFixed(1);
+  document.getElementById('iw-val').textContent=`${low}–${high} kg`;
+  document.getElementById('iw-desc').textContent=`Your ideal weight is around ${iw} kg based on the Devine formula.`;
+  document.getElementById('iw-result').style.display='block';
+}
+
+// ── WORKOUT PLANS ────────────────────────────────────────────
+const plans={
+  lose:{
+    title:'Fat Loss Plan',note:'3 sets of each exercise · 45–60 sec rest',
+    days:[
+      {day:'Mon',workout:'Full Body HIIT',detail:'Burpees 3x10, Jump Squats 3x15, Mountain Climbers 3x20, Push-Ups 3x12'},
+      {day:'Tue',workout:'Cardio Day',detail:'30 min brisk walk/jog + 10 min jump rope'},
+      {day:'Wed',workout:'Upper Body',detail:'Push-Ups 4x15, Pike Push-Ups 3x10, Tricep Dips 3x12, Plank 3x45s'},
+      {day:'Thu',workout:'Rest / Light Walk',detail:'20 min easy walk. Stretch and recover.'},
+      {day:'Fri',workout:'Lower Body',detail:'Squats 4x20, Lunges 3x12 each, Glute Bridges 3x15, Calf Raises 3x20'},
+      {day:'Sat',workout:'HIIT Finisher',detail:'20 min HIIT: 40s work / 20s rest. Rotate: Burpees, Jump Squats, High Knees'},
+      {day:'Sun',workout:'Active Rest',detail:'Yoga or stretching. 20 min walk. No intense training.'},
+    ],
+    challenge:'30-Day Step Challenge: Start at 6,000 steps/day. Add 500 steps each week. By Day 30 you will be doing 12,000 steps daily — burning an extra 400 calories every day.'
+  },
+  muscle:{
+    title:'Muscle Building Plan',note:'4 sets of each · 60–90 sec rest · Progressive overload',
+    days:[
+      {day:'Mon',workout:'Push Day (Chest + Shoulders + Triceps)',detail:'Push-Ups 4x15, Pike Push-Ups 4x12, Diamond Push-Ups 3x10, Tricep Dips 4x12'},
+      {day:'Tue',workout:'Pull Day (Back + Biceps)',detail:'Pull-Ups / Inverted Rows 4x10, Superman 3x15, Curl with water bottles 3x12'},
+      {day:'Wed',workout:'Leg Day',detail:'Squats 4x20, Bulgarian Split Squats 3x10 each, Glute Bridges 4x15, Calf Raises 3x25'},
+      {day:'Thu',workout:'Rest',detail:'Full rest or light 15-min walk. Sleep 8 hours — muscles grow during sleep.'},
+      {day:'Fri',workout:'Push Day (Volume)',detail:'Push-Ups 5x20, Wide Push-Ups 3x12, Shoulder Taps 3x20, Plank to Push-Up 3x10'},
+      {day:'Sat',workout:'Pull + Core Day',detail:'Pull-Ups 4x10, Rows 3x12, Dead Bug 3x10, Hollow Body Hold 3x30s'},
+      {day:'Sun',workout:'Rest',detail:'Eat enough protein (1.6g per kg bodyweight). Stretch. Recover fully.'},
+    ],
+    challenge:'30-Day Push-Up Challenge: Day 1 = 10 push-ups. Add 5 per day for the first 2 weeks, then add 3 per day. By Day 30 you will be doing 100+ push-ups — guaranteed visible chest and shoulder gains.'
+  },
+  active:{
+    title:'Stay Active Plan',note:'Move every day · No equipment needed · 30–45 min/day',
+    days:[
+      {day:'Mon',workout:'Morning Yoga Flow',detail:'10 min sun salutations + 20 min basic yoga poses. Energizing start to the week.'},
+      {day:'Tue',workout:'Bodyweight Circuit',detail:'3 rounds: 15 squats, 10 push-ups, 20 jumping jacks, 30s plank. Rest 1 min between rounds.'},
+      {day:'Wed',workout:'Cardio Fun',detail:'30 min of anything you enjoy — cycling, skipping, dancing, or a brisk walk with music.'},
+      {day:'Thu',workout:'Mobility + Stretching',detail:'Full body stretching routine: 45 min focusing on hips, hamstrings and spine.'},
+      {day:'Fri',workout:'Light Strength',detail:'2 rounds: 12 push-ups, 15 squats, 10 dips, 20 crunches. Keep it comfortable.'},
+      {day:'Sat',workout:'Outdoor Activity',detail:'Play a sport, go for a long walk, swim, or anything that gets you outside and moving.'},
+      {day:'Sun',workout:'Rest + Reflect',detail:'Light stretching and breathing. Plan next week\'s activity schedule.'},
+    ],
+    challenge:'30-Day Habit Challenge: Commit to 30 minutes of movement EVERY single day — no exceptions. It does not matter what it is. By Day 30, movement will feel as natural as brushing your teeth.'
+  },
+  stamina:{
+    title:'Stamina Builder Plan',note:'Focus on endurance · Progressively increase duration each week',
+    days:[
+      {day:'Mon',workout:'Interval Run',detail:'10 min warm-up walk. Then: 1 min jog / 1 min walk x 10 rounds. 5 min cool-down.'},
+      {day:'Tue',workout:'Bodyweight Endurance',detail:'5 rounds of: 20 jumping jacks, 15 squats, 10 push-ups, 30s plank. Minimal rest.'},
+      {day:'Wed',workout:'Long Steady Walk/Jog',detail:'45 min at a comfortable pace. Focus on breathing — in through nose, out through mouth.'},
+      {day:'Thu',workout:'Rest',detail:'Active recovery. Light yoga or stretching. Hydrate well.'},
+      {day:'Fri',workout:'HIIT Cardio',detail:'30 min: 30s max effort / 30s rest. High knees, burpees, skipping, jumping squats.'},
+      {day:'Sat',workout:'Long Run',detail:'Start with 20 min continuous jog, increasing by 5 min each week. Go slow, do not stop.'},
+      {day:'Sun',workout:'Active Recovery',detail:'Swim, cycle slowly or take a long easy walk. No intense cardio.'},
+    ],
+    challenge:'Couch to 5K in 30 Days: Week 1 — run 1 min / walk 2 min for 20 min. Week 2 — run 2/walk 1. Week 3 — run 5/walk 1. Week 4 — run 20 min continuously. Most people can finish 5K by Day 30.'
+  },
+  cricket:{
+    title:'Cricket Fitness Plan',note:'Based on Indian national team training methodology',
+    days:[
+      {day:'Mon',workout:'Speed & Agility',detail:'Cone drills, shuttle runs 10x20m, lateral shuffles 3x30m, T-drill 5 rounds'},
+      {day:'Tue',workout:'Strength (Lower Body)',detail:'Squats 4x15, Lunges 3x12 each, Box Jumps 3x10, Calf Raises 3x20 — for batting power'},
+      {day:'Wed',workout:'Bowling Fitness',detail:'Shoulder rotations, resistance band pulls, core work — Russian twists 3x20, planks 3x1min'},
+      {day:'Thu',workout:'Skill + Light Cardio',detail:'Net practice or shadow batting. 20 min jog. Focus on skill application.'},
+      {day:'Fri',workout:'Upper Body Power',detail:'Push-Ups 4x15, Pull-Ups 3x10, Medicine ball rotations, wrist strengthening'},
+      {day:'Sat',workout:'Match Fitness',detail:'60 min match simulation — field, bat and bowl. Focus on explosive movements.'},
+      {day:'Sun',workout:'Rest',detail:'Ice bath if available. Stretch. Watch match footage. Mental preparation.'},
+    ],
+    challenge:'Virat Kohli Fitness Challenge: 30 days of his core training — 100 crunches, 50 leg raises, 3x1 min planks every single morning before breakfast. Transforms your core completely.'
+  },
+};
+
+function initPlans(){} // lazy init stub
+
+let selectedGoal=null;
+function selectGoal(el,goal){
+  document.querySelectorAll('.goal-card').forEach(c=>{c.classList.remove('selected');c.style.borderColor='';});
+  el.classList.add('selected');
+  el.style.borderColor='var(--plan-acc)';
+  selectedGoal=goal;
+  const p=plans[goal];
+  document.getElementById('plan-title').textContent=p.title;
+  document.getElementById('plan-note').textContent=p.note;
+  document.getElementById('plan-week').innerHTML=p.days.map(d=>`
+    <div class="plan-day">
+      <div><div class="pd-day">${d.day}</div></div>
+      <div><div class="pd-workout">${d.workout}</div><div class="pd-detail">${d.detail}</div></div>
+    </div>`).join('');
+  document.getElementById('challenge-desc').textContent=p.challenge;
+  document.getElementById('plan-output').style.display='block';
+  document.getElementById('plan-output').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── EXERCISE LIBRARY ──────────────────────────────────────────
+const exercises=[
+  // STRETCHING
+  {name:'Standing Quad Stretch',cat:'Stretching',muscle:'Quadriceps',desc:'Stand on one leg, pull the other foot to your glutes. Hold 30 seconds each side.',tags:['Flexibility','No Equipment','Beginner']},
+  {name:'Hamstring Stretch',cat:'Stretching',muscle:'Hamstrings',desc:'Sit on the floor with legs straight. Reach forward towards your toes. Hold 30s.',tags:['Flexibility','No Equipment','Beginner']},
+  {name:'Hip Flexor Stretch',cat:'Stretching',muscle:'Hip Flexors',desc:'Kneel on one knee, push hips forward gently. Essential for anyone who sits long hours.',tags:['Flexibility','Posture','Beginner']},
+  {name:'Shoulder Cross Stretch',cat:'Stretching',muscle:'Shoulders',desc:'Pull one arm across your chest with the other hand. Hold 20 seconds each side.',tags:['Flexibility','No Equipment','Beginner']},
+  {name:'Child\'s Pose',cat:'Stretching',muscle:'Back, Hips',desc:'Kneel and reach arms forward on the floor. Best post-workout back stretch.',tags:['Recovery','Yoga','Beginner']},
+  {name:'Pigeon Pose',cat:'Stretching',muscle:'Glutes, Hip Flexors',desc:'From plank, bring one knee forward to the same-side wrist. Deep hip opener.',tags:['Flexibility','Yoga','Intermediate']},
+  {name:'Doorway Chest Stretch',cat:'Stretching',muscle:'Chest, Shoulders',desc:'Place arms at 90 degrees in a doorway, lean forward gently. Counteracts push-up tightness.',tags:['Flexibility','Recovery','Beginner']},
+  {name:'Neck Rolls',cat:'Stretching',muscle:'Neck',desc:'Slowly roll head in circles. Relieves tension from screens and studying.',tags:['Posture','Daily','Beginner']},
+  {name:'Seated Spinal Twist',cat:'Stretching',muscle:'Spine, Obliques',desc:'Sit cross-legged, twist to one side holding the opposite knee. Hold 30s each side.',tags:['Flexibility','Yoga','Beginner']},
+  {name:'Calf Stretch',cat:'Stretching',muscle:'Calves',desc:'Place hands on wall, step one foot back. Press heel down. Essential for runners.',tags:['Flexibility','Running','Beginner']},
+  {name:'Butterfly Stretch',cat:'Stretching',muscle:'Inner Thighs, Groin',desc:'Sit with soles of feet together. Gently press knees down. Great for cricket players.',tags:['Flexibility','Sports','Beginner']},
+  {name:'Thoracic Rotation',cat:'Stretching',muscle:'Upper Back',desc:'Sit on heels, place hand behind head, rotate upper back side to side.',tags:['Posture','Mobility','Beginner']},
+
+  // STRENGTH/WORKOUT
+  {name:'Push-Up',cat:'Workout',muscle:'Chest, Triceps, Shoulders',desc:'Classic exercise. Keep body straight as a plank. Lower until chest nearly touches floor.',tags:['No Equipment','Strength','Beginner']},
+  {name:'Diamond Push-Up',cat:'Workout',muscle:'Triceps, Inner Chest',desc:'Form a diamond shape with hands. Harder push-up that targets triceps heavily.',tags:['No Equipment','Strength','Intermediate']},
+  {name:'Wide Push-Up',cat:'Workout',muscle:'Outer Chest',desc:'Place hands wider than shoulders. Targets the outer chest for width.',tags:['No Equipment','Strength','Beginner']},
+  {name:'Pike Push-Up',cat:'Workout',muscle:'Shoulders, Triceps',desc:'Form an inverted V with hips high. Lower head to floor. Builds shoulder strength.',tags:['No Equipment','Strength','Intermediate']},
+  {name:'Bodyweight Squat',cat:'Workout',muscle:'Quads, Glutes, Hamstrings',desc:'Feet shoulder-width apart, push hips back and down. Knees track over toes.',tags:['No Equipment','Strength','Beginner']},
+  {name:'Jump Squat',cat:'Workout',muscle:'Quads, Glutes, Power',desc:'Squat down, then explode upward into a jump. Land softly. Builds explosive power.',tags:['No Equipment','HIIT','Intermediate']},
+  {name:'Bulgarian Split Squat',cat:'Workout',muscle:'Quads, Glutes',desc:'Rear foot elevated on chair. Lower front knee to floor. The hardest leg exercise.',tags:['No Equipment','Strength','Advanced']},
+  {name:'Lunge',cat:'Workout',muscle:'Quads, Glutes, Balance',desc:'Step forward, lower back knee towards floor. Alternate legs. Great for cricket fielding.',tags:['No Equipment','Strength','Beginner']},
+  {name:'Glute Bridge',cat:'Workout',muscle:'Glutes, Hamstrings, Core',desc:'Lie on back, feet flat. Drive hips up, squeeze glutes at top. Hold 1 second.',tags:['No Equipment','Strength','Beginner']},
+  {name:'Pull-Up',cat:'Workout',muscle:'Back, Biceps, Shoulders',desc:'Hang from bar, pull chest up to bar. Best upper body exercise you can do.',tags:['Bar Required','Strength','Intermediate']},
+  {name:'Inverted Row',cat:'Workout',muscle:'Back, Biceps',desc:'Hang under a table, pull chest to edge. The beginner alternative to pull-ups.',tags:['No Equipment','Strength','Beginner']},
+  {name:'Dips',cat:'Workout',muscle:'Triceps, Chest, Shoulders',desc:'Using two chairs or parallel bars, lower yourself until arms are 90 degrees.',tags:['Chairs','Strength','Intermediate']},
+  {name:'Plank',cat:'Workout',muscle:'Core, Shoulders, Stability',desc:'Hold a push-up position on forearms. Keep body completely straight. Do not let hips sag.',tags:['No Equipment','Core','Beginner']},
+  {name:'Side Plank',cat:'Workout',muscle:'Obliques, Core',desc:'Balance on one forearm and the side of one foot. Keep body straight.',tags:['No Equipment','Core','Intermediate']},
+  {name:'Hollow Body Hold',cat:'Workout',muscle:'Core',desc:'Lie on back, push lower back into floor, extend arms and legs off ground.',tags:['No Equipment','Core','Advanced']},
+  {name:'Dead Bug',cat:'Workout',muscle:'Deep Core, Stability',desc:'Lie on back, arms up and knees at 90°. Extend opposite arm and leg slowly.',tags:['No Equipment','Core','Beginner']},
+  {name:'Russian Twist',cat:'Workout',muscle:'Obliques, Core',desc:'Sit at 45 degrees, feet off floor, rotate side to side. Use a water bottle for resistance.',tags:['No Equipment','Core','Intermediate']},
+  {name:'Mountain Climber',cat:'Workout',muscle:'Core, Cardio, Full Body',desc:'In push-up position, drive knees toward chest alternately at speed.',tags:['No Equipment','HIIT','Intermediate']},
+  {name:'Burpee',cat:'Workout',muscle:'Full Body, Cardio',desc:'Squat down, kick feet back to push-up, do push-up, jump feet forward, jump up.',tags:['No Equipment','HIIT','Advanced']},
+  {name:'Superman',cat:'Workout',muscle:'Lower Back, Glutes',desc:'Lie face down, simultaneously raise arms and legs off the ground. Hold 2 seconds.',tags:['No Equipment','Back','Beginner']},
+  {name:'Calf Raise',cat:'Workout',muscle:'Calves',desc:'Stand on edge of step, lower heels, rise up on toes. Can hold weight for progression.',tags:['No Equipment','Strength','Beginner']},
+
+  // ATHLETICS & CARDIO
+  {name:'Shuttle Run',cat:'Athletics',muscle:'Full Body, Speed, Agility',desc:'Sprint between two points 20m apart. Touch the line each time. Cricket fielding essential.',tags:['Speed','Agility','Cricket']},
+  {name:'High Knees',cat:'Athletics',muscle:'Hip Flexors, Cardio',desc:'Run in place driving knees up to hip height as fast as possible. Cardio and hip flexor strength.',tags:['No Equipment','Cardio','Beginner']},
+  {name:'Lateral Shuffle',cat:'Athletics',muscle:'Legs, Lateral Movement',desc:'Stay low in athletic stance, shuffle quickly side to side. Essential for fielding and sports.',tags:['Agility','Sports','Beginner']},
+  {name:'Box Jump',cat:'Athletics',muscle:'Quads, Glutes, Power',desc:'Jump onto a sturdy box or step. Land softly with bent knees. Builds explosive lower body power.',tags:['Power','Athletics','Intermediate']},
+  {name:'T-Drill',cat:'Athletics',muscle:'Full Body, Agility',desc:'Sprint forward, shuffle left, shuffle right, shuffle back to start. Famous agility drill.',tags:['Agility','Speed','Intermediate']},
+  {name:'Jumping Jacks',cat:'Athletics',muscle:'Full Body, Cardio',desc:'Classic warm-up and cardio exercise. Arms and legs go out simultaneously.',tags:['No Equipment','Cardio','Beginner']},
+  {name:'Jump Rope',cat:'Athletics',muscle:'Calves, Coordination, Cardio',desc:'Even imaginary jump rope movement is effective. Boxers use this for conditioning.',tags:['Cardio','Coordination','Beginner']},
+  {name:'Bear Crawl',cat:'Athletics',muscle:'Full Body, Coordination',desc:'Walk on hands and feet with knees just off the ground. Develops total body strength and stability.',tags:['No Equipment','Athletics','Intermediate']},
+  {name:'Sprint Intervals',cat:'Athletics',muscle:'Full Body, Speed',desc:'Sprint at maximum effort for 20 seconds, walk 40 seconds. Repeat 8–10 times.',tags:['Speed','HIIT','Intermediate']},
+  {name:'Standing Broad Jump',cat:'Athletics',muscle:'Legs, Power',desc:'From standing position, jump as far forward as possible with a two-foot takeoff.',tags:['Power','Athletics','Beginner']},
+  {name:'Skater Jumps',cat:'Athletics',muscle:'Legs, Balance, Lateral Power',desc:'Jump sideways from one foot to the other, like a speed skater. Land softly on single foot.',tags:['Balance','Athletics','Intermediate']},
+  {name:'Agility Ladder',cat:'Athletics',muscle:'Foot Speed, Coordination',desc:'Draw a ladder on the ground. Various footwork patterns in and out of each square.',tags:['Agility','Speed','Beginner']},
+
+  // YOGA
+  {name:'Sun Salutation (Surya Namaskar)',cat:'Yoga',muscle:'Full Body, Flexibility',desc:'12-pose flowing sequence. Best done in the morning. Warms up the entire body.',tags:['Flexibility','Morning','Beginner']},
+  {name:'Warrior I (Virabhadrasana I)',cat:'Yoga',muscle:'Legs, Hips, Core',desc:'Deep lunge with back foot flat, arms raised overhead. Builds strength and stability.',tags:['Strength','Balance','Beginner']},
+  {name:'Warrior II (Virabhadrasana II)',cat:'Yoga',muscle:'Legs, Hips, Shoulders',desc:'Lunge with arms extended parallel to floor, gaze forward over front hand.',tags:['Strength','Endurance','Beginner']},
+  {name:'Downward Dog',cat:'Yoga',muscle:'Hamstrings, Shoulders, Calves',desc:'Inverted V position on hands and feet. Lengthens the spine and stretches the whole posterior chain.',tags:['Flexibility','Recovery','Beginner']},
+  {name:'Tree Pose (Vrksasana)',cat:'Yoga',muscle:'Balance, Core, Ankles',desc:'Stand on one leg, place other foot on inner thigh. Improves single-leg balance for sports.',tags:['Balance','Focus','Beginner']},
+  {name:'Bridge Pose (Setu Bandhasana)',cat:'Yoga',muscle:'Glutes, Back, Core',desc:'Lie on back, press hips up with feet flat. Strengthens glutes and relieves back pain.',tags:['Strength','Back Health','Beginner']},
+  {name:'Boat Pose (Navasana)',cat:'Yoga',muscle:'Core, Hip Flexors',desc:'Sit with legs and torso lifted at 45 degrees forming a V shape. Intense core exercise.',tags:['Core','Strength','Intermediate']},
+  {name:'Chair Pose (Utkatasana)',cat:'Yoga',muscle:'Quads, Glutes, Core',desc:'Sit back into an imaginary chair with arms raised. Builds serious quad endurance.',tags:['Strength','Endurance','Beginner']},
+  {name:'Cobra Pose (Bhujangasana)',cat:'Yoga',muscle:'Back, Chest',desc:'Lie face down, push upper body up keeping hips on floor. Strengthens spine, opens chest.',tags:['Flexibility','Back Health','Beginner']},
+  {name:'Cat-Cow Stretch',cat:'Yoga',muscle:'Spine, Core',desc:'On hands and knees, alternate between arching and rounding the back. Best morning spine warm-up.',tags:['Mobility','Morning','Beginner']},
+  {name:'Shavasana',cat:'Yoga',muscle:'Recovery, Nervous System',desc:'Lie flat and completely still for 5 minutes. The most important yoga pose for recovery.',tags:['Recovery','Rest','Beginner']},
+  {name:'Pranayama (Box Breathing)',cat:'Yoga',muscle:'Nervous System, Focus',desc:'Breathe in 4 counts, hold 4, out 4, hold 4. Reduces cortisol and improves focus.',tags:['Breathing','Focus','Beginner']},
+
+  // SPORTS SPECIFIC
+  {name:'Rotator Cuff External Rotation',cat:'Sports',muscle:'Rotator Cuff',desc:'With resistance band, keep elbow at side, rotate forearm outward. Essential for bowlers.',tags:['Cricket','Injury Prevention','Beginner']},
+  {name:'Wrist Curls',cat:'Sports',muscle:'Forearms, Wrists',desc:'Hold a light weight, curl the wrist up and down. Builds bat grip strength for batsmen.',tags:['Cricket','Batting','Beginner']},
+  {name:'Medicine Ball Slam',cat:'Sports',muscle:'Core, Shoulders, Power',desc:'Raise ball overhead, slam it to the ground with full force. Develops explosive hitting power.',tags:['Power','Cricket','Intermediate']},
+  {name:'Single Leg Balance',cat:'Sports',muscle:'Ankle Stability, Balance',desc:'Stand on one leg for 60 seconds. Eyes closed for extra challenge. Prevents ankle injuries.',tags:['Balance','Injury Prevention','Beginner']},
+  {name:'Lateral Band Walk',cat:'Sports',muscle:'Glutes, Hip Abductors',desc:'Band around ankles, walk sideways keeping tension. Prevents knee injuries in running.',tags:['Injury Prevention','Running','Beginner']},
+  {name:'Nordic Curl',cat:'Sports',muscle:'Hamstrings',desc:'Kneel with feet held, slowly lower torso to floor. The best hamstring injury prevention.',tags:['Injury Prevention','Sports','Advanced']},
+];
+
+let activeLibCat='All';
+function initLibrary(){
+  const cats=['All','Stretching','Workout','Athletics','Yoga','Sports'];
+  const wrap=document.getElementById('libCats');
+  cats.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='lib-cat'+(c==='All'?' active':'');
+    if(c==='All')btn.style.cssText='background:var(--lib-acc);color:#000;border-color:var(--lib-acc);';
+    btn.textContent=c;
+    btn.onclick=()=>{
+      activeLibCat=c;
+      document.querySelectorAll('.lib-cat').forEach(b=>{b.classList.remove('active');b.style.background='';b.style.color='';b.style.borderColor='';});
+      btn.classList.add('active');btn.style.background='var(--lib-acc)';btn.style.color='#000';btn.style.borderColor='var(--lib-acc)';
+      renderExercises();
+    };
+    wrap.appendChild(btn);
+  });
+  renderExercises();
+}
+function renderExercises(){
+  const filtered=exercises.filter(e=>activeLibCat==='All'||e.cat===activeLibCat);
+  document.getElementById('libCount').textContent=filtered.length+' exercises';
+  document.getElementById('exGrid').innerHTML=filtered.map(e=>`
+    <div class="ex-card">
+      <div class="ex-name">${e.name}</div>
+      <div class="ex-muscle">${e.muscle}</div>
+      <div class="ex-desc">${e.desc}</div>
+      <div class="ex-meta">${e.tags.map(t=>`<span class="ex-tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ── TRACKER ──────────────────────────────────────────────────
+let workouts=[];
+let weights=[];
+
+function logWorkout(){
+  const type=document.getElementById('log-type').value;
+  const dur=document.getElementById('log-dur').value;
+  const int=document.getElementById('log-int').value;
+  const notes=document.getElementById('log-notes').value;
+  workouts.unshift({type,dur,int,notes,date:new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}),ts:Date.now()});
+  document.getElementById('log-notes').value='';
+  renderTracker();
+}
+function logWeight(){
+  const val=parseFloat(document.getElementById('weight-val').value);
+  const date=document.getElementById('weight-date').value||new Date().toISOString().split('T')[0];
+  if(!val)return;
+  weights.push({val,date});weights.sort((a,b)=>a.date.localeCompare(b.date));
+  renderWeightChart();
+}
+function clearLog(){if(confirm('Clear all workout logs?')){workouts=[];renderTracker();}}
+
+function renderTracker(){
+  // streak
+  const streak=workouts.filter(w=>w.type!=='Rest Day').length>0?Math.min(workouts.length,7):0;
+  document.getElementById('streakNum').textContent=streak;
+  document.getElementById('totalWorkouts').textContent=workouts.length;
+  const weekAgo=Date.now()-7*24*60*60*1000;
+  document.getElementById('thisWeek').textContent=workouts.filter(w=>w.ts>weekAgo).length;
+  document.getElementById('streakMsg').textContent=streak>0?`Keep it up! ${streak} workout${streak!==1?'s':''} logged`:'Log your first workout!';
+  const log=document.getElementById('workoutLog');
+  if(!workouts.length){log.innerHTML='<div style="text-align:center;color:var(--muted);padding:2rem;font-size:0.82rem;">No workouts logged yet</div>';return;}
+  log.innerHTML=workouts.map(w=>`
+    <div class="log-item">
+      <div><div style="font-weight:700;font-size:0.85rem;">${w.type}</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.1rem;">${w.dur?w.dur+' min · ':''} ${w.int}${w.notes?` · "${w.notes.slice(0,40)}"`:''}</div></div>
+      <div class="log-date">${w.date}</div>
+    </div>`).join('');
+}
+function renderWeightChart(){
+  if(weights.length<2)return;
+  const last8=weights.slice(-8);
+  const max=Math.max(...last8.map(w=>w.val));
+  const min=Math.min(...last8.map(w=>w.val));
+  const range=max-min||1;
+  document.getElementById('weightChart').innerHTML=`
+    <div style="font-family:var(--display);font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:0.5rem;">Weight Trend</div>
+    <div class="progress-chart">${last8.map(w=>`<div class="progress-bar" style="height:${Math.max(10,((w.val-min)/range)*80+10)}px;background:var(--track-acc);opacity:0.8;" title="${w.val}kg on ${w.date}"></div>`).join('')}</div>
+    <div class="progress-labels">${last8.map(w=>`<span>${w.val}</span>`).join('')}</div>`;
+}
+
+// ── NUTRITION ────────────────────────────────────────────────
+const foods=[
+  {name:'Roti (Whole Wheat)',cal:120,unit:'per roti',protein:'3.5g',carbs:'22g',fat:'2g'},
+  {name:'Dal (Cooked)',cal:116,unit:'per cup',protein:'9g',carbs:'20g',fat:'0.8g'},
+  {name:'Rice (Cooked)',cal:200,unit:'per cup',protein:'4g',carbs:'44g',fat:'0.4g'},
+  {name:'Paneer',cal:265,unit:'per 100g',protein:'18g',carbs:'3.6g',fat:'20g'},
+  {name:'Chicken Breast',cal:165,unit:'per 100g',protein:'31g',carbs:'0g',fat:'3.6g'},
+  {name:'Egg (Whole)',cal:78,unit:'per egg',protein:'6g',carbs:'0.6g',fat:'5g'},
+  {name:'Egg White',cal:17,unit:'per white',protein:'3.6g',carbs:'0.2g',fat:'0g'},
+  {name:'Milk (Full Fat)',cal:149,unit:'per cup',protein:'8g',carbs:'12g',fat:'8g'},
+  {name:'Curd / Dahi',cal:98,unit:'per cup',protein:'11g',carbs:'7g',fat:'4g'},
+  {name:'Banana',cal:105,unit:'per banana',protein:'1.3g',carbs:'27g',fat:'0.4g'},
+  {name:'Apple',cal:80,unit:'per apple',protein:'0.4g',carbs:'21g',fat:'0.3g'},
+  {name:'Samosa',cal:262,unit:'per piece',protein:'4g',carbs:'32g',fat:'13g'},
+  {name:'Paratha (Butter)',cal:300,unit:'per paratha',protein:'5g',carbs:'38g',fat:'14g'},
+  {name:'Idli',cal:58,unit:'per idli',protein:'2g',carbs:'12g',fat:'0.4g'},
+  {name:'Dosa',cal:133,unit:'per dosa',protein:'4g',carbs:'25g',fat:'2g'},
+  {name:'Upma',cal:200,unit:'per cup',protein:'5g',carbs:'35g',fat:'4g'},
+  {name:'Poha',cal:250,unit:'per cup',protein:'4g',carbs:'50g',fat:'4g'},
+  {name:'Rajma',cal:225,unit:'per cup',protein:'15g',carbs:'40g',fat:'0.9g'},
+  {name:'Chana Dal',cal:180,unit:'per cup',protein:'12g',carbs:'30g',fat:'2g'},
+  {name:'Oats',cal:150,unit:'per 40g',protein:'5g',carbs:'27g',fat:'2.5g'},
+  {name:'Peanuts',cal:166,unit:'per 28g',protein:'7g',carbs:'6g',fat:'14g'},
+  {name:'Almonds',cal:162,unit:'per 23 almonds',protein:'6g',carbs:'6g',fat:'14g'},
+  {name:'Sweet Potato',cal:130,unit:'per medium',protein:'3g',carbs:'30g',fat:'0.2g'},
+  {name:'Spinach (Cooked)',cal:41,unit:'per cup',protein:'5g',carbs:'7g',fat:'0.5g'},
+  {name:'Chicken Curry',cal:280,unit:'per cup',protein:'25g',carbs:'10g',fat:'16g'},
+  {name:'Fish (Rohu)',cal:97,unit:'per 100g',protein:'16g',carbs:'0g',fat:'3g'},
+  {name:'Whey Protein Shake',cal:120,unit:'per scoop',protein:'25g',carbs:'3g',fat:'2g'},
+  {name:'Lassi (Sweet)',cal:160,unit:'per glass',protein:'5g',carbs:'28g',fat:'3g'},
+  {name:'Maggi Noodles',cal:380,unit:'per packet',protein:'8g',carbs:'52g',fat:'15g'},
+  {name:'Biryani (Veg)',cal:350,unit:'per cup',protein:'9g',carbs:'65g',fat:'6g'},
+];
+
+function initNutrition(){
+  document.getElementById('weight-date').valueAsDate=new Date();
+  renderFoodGrid(foods);
+}
+function filterFood(){
+  const q=document.getElementById('foodSearch').value.toLowerCase();
+  renderFoodGrid(foods.filter(f=>f.name.toLowerCase().includes(q)));
+}
+function renderFoodGrid(list){
+  document.getElementById('foodGrid').innerHTML=list.map(f=>`
+    <div class="food-card">
+      <div class="food-name">${f.name}</div>
+      <div><span class="food-cal">${f.cal}</span> <span class="food-unit">kcal · ${f.unit}</span></div>
+      <div class="food-macros"><span>P: ${f.protein}</span><span>C: ${f.carbs}</span><span>F: ${f.fat}</span></div>
+    </div>`).join('');
+}
+
+function calcProtein(){
+  const w=parseFloat(document.getElementById('prot-w').value);
+  const mult=parseFloat(document.getElementById('prot-goal').value);
+  if(!w)return;
+  const g=Math.round(w*mult);
+  document.getElementById('prot-val').textContent=g+'g';
+  document.getElementById('prot-sources').innerHTML=`<strong style="color:var(--nutrition-acc);">Indian protein sources to hit ${g}g:</strong><br/>
+  • Chicken breast 100g = 31g protein<br/>
+  • Paneer 100g = 18g protein<br/>
+  • Dal 1 cup = 9g protein<br/>
+  • Egg 1 whole = 6g protein<br/>
+  • Curd 1 cup = 11g protein<br/>
+  • Rajma 1 cup = 15g protein`;
+  document.getElementById('prot-result').style.display='block';
+}
+
+function genMealPlan(){
+  const cal=parseInt(document.getElementById('mp-cal').value)||2000;
+  const diet=document.getElementById('mp-diet').value;
+  const b=Math.round(cal*0.25),l=Math.round(cal*0.35),d=Math.round(cal*0.3),s=Math.round(cal*0.1);
+  let plan;
+  if(diet.includes('Non')){
+    plan=`🌅 BREAKFAST (~${b} kcal)\n3 eggs scrambled + 2 whole wheat rotis + 1 banana + tea/coffee\n\n☀️ LUNCH (~${l} kcal)\n2 rotis + chicken curry (150g) + mixed sabzi + 1 cup dal + salad\n\n🌙 DINNER (~${d} kcal)\n2 rotis + fish/chicken + green sabzi + curd\n\n🍎 SNACKS (~${s} kcal)\nHandful of almonds + peanuts OR 1 banana + peanut butter\n\nTotal: ~${cal} kcal`;
+  }else if(diet.includes('Vegan')){
+    plan=`🌅 BREAKFAST (~${b} kcal)\nOats with plant milk + banana + peanut butter\n\n☀️ LUNCH (~${l} kcal)\n2 rotis + chana masala + sabzi + salad\n\n🌙 DINNER (~${d} kcal)\n1 cup rice + rajma curry + sauteed vegetables\n\n🍎 SNACKS (~${s} kcal)\nFruits + peanuts or seeds\n\nTotal: ~${cal} kcal`;
+  }else{
+    plan=`🌅 BREAKFAST (~${b} kcal)\n2 rotis + paneer bhurji (100g) + banana + milk\n\n☀️ LUNCH (~${l} kcal)\n2 rotis + dal + paneer sabzi + curd + salad\n\n🌙 DINNER (~${d} kcal)\n1 cup rice or 2 rotis + dal makhani + mixed vegetables + curd\n\n🍎 SNACKS (~${s} kcal)\nHandful of almonds + 1 fruit OR roasted chana\n\nTotal: ~${cal} kcal`;
+  }
+  const el=document.getElementById('mp-result');
+  el.style.display='block';
+  el.innerHTML='<pre style="white-space:pre-wrap;font-family:var(--sans);font-size:0.78rem;line-height:1.9;color:var(--muted);">'+plan+'</pre>';
+}
+
+// ── FUN TOOLS ────────────────────────────────────────────────
+const btQuestions=[
+  {q:'How would you describe your natural body shape?',opts:['Slim, hard to gain weight','Athletic, gain muscle easily','Soft, gain fat easily']},
+  {q:'How does your body respond to eating more food?',opts:['I barely gain anything','I gain mostly muscle','I gain fat quickly']},
+  {q:'What are your bones and joints like?',opts:['Small, narrow frame','Medium build','Large, wide frame']},
+  {q:'How long does it take you to see results from training?',opts:['Takes a long time','Results come fairly quickly','Results come fast but so does fat']},
+  {q:'Which describes your metabolism best?',opts:['Very fast — I am always hungry','Normal','Slow — I gain weight easily']},
+];
+const btResults={
+  Ectomorph:{icon:'🏃',title:'Ectomorph — The Hard Gainer',desc:'You have a fast metabolism and find it hard to gain weight or muscle. Your advantage: you stay lean naturally. Focus on eating in a surplus (200-300 cal above TDEE), heavy compound lifts, and plenty of protein (2g per kg). Avoid too much cardio.',tips:'Eat more. Lift heavy. Sleep 8 hours. High protein diet.'},
+  Mesomorph:{icon:'💪',title:'Mesomorph — The Genetic Athlete',desc:'You are naturally athletic and respond to training quickly. You can gain muscle and lose fat relatively easily. Most professional athletes are mesomorphs. Your challenge is that you might not work as hard because things come easily. Push yourself.',tips:'Consistent training. Balanced diet. You can do it all — strength and cardio.'},
+  Endomorph:{icon:'🏋️',title:'Endomorph — The Powerhouse',desc:'You gain weight easily but also have the potential to build serious strength. Your focus should be on high protein, controlled carbs, and consistent cardio alongside weight training. Many of the world\'s strongest athletes are endomorphs.',tips:'Higher protein. Moderate carbs. Strength + cardio combo works best for you.'},
+};
+
+let btAnswers=[],faAnswers=[];
+let btQ=0,faQ=0;
+
+const faQuestions=[
+  {q:'How many hours of sleep do you get per night?',opts:['8+ hours','6-8 hours','Less than 6 hours'],scores:[0,5,10]},
+  {q:'How many days per week do you exercise?',opts:['5+ days','3-4 days','0-2 days'],scores:[0,5,10]},
+  {q:'How would you describe your diet?',opts:['Balanced with lots of vegetables','Average — some junk food','Mostly processed/junk food'],scores:[0,5,10]},
+  {q:'How often do you feel stressed or anxious?',opts:['Rarely','Sometimes','Very often'],scores:[0,5,10]},
+  {q:'How would you rate your flexibility?',opts:['Very flexible','Average','Very stiff'],scores:[0,5,10]},
+  {q:'How often do you drink water throughout the day?',opts:['8+ glasses','4-7 glasses','1-3 glasses'],scores:[0,5,10]},
+];
+
+function initFun(){
+  renderBTQuiz();
+  renderFAQuiz();
+  renderMyths();
+}
+
+function renderBTQuiz(){
+  if(btQ>=btQuestions.length){showBTResult();return;}
+  const q=btQuestions[btQ];
+  document.getElementById('btFill').style.width=((btQ/btQuestions.length)*100)+'%';
+  document.getElementById('btContent').innerHTML=`
+    <div style="font-family:var(--display);font-size:1.1rem;font-weight:700;margin-bottom:1rem;line-height:1.4;">${q.q}</div>
+    ${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="btAnswer(${i})">${o}</button>`).join('')}
+    <div style="font-size:0.72rem;color:var(--muted);margin-top:0.5rem;">Question ${btQ+1} of ${btQuestions.length}</div>`;
+}
+
+function btAnswer(i){
+  btAnswers.push(i);btQ++;renderBTQuiz();
+}
+
+function showBTResult(){
+  const counts=[0,0,0];
+  btAnswers.forEach(a=>counts[a]++);
+  const max=Math.max(...counts);
+  const type=['Ectomorph','Mesomorph','Endomorph'][counts.indexOf(max)];
+  const r=btResults[type];
+  document.getElementById('btFill').style.width='100%';
+  document.getElementById('btContent').innerHTML=`
+    <div style="text-align:center;padding:1rem 0;">
+      <div style="font-size:3rem;">${r.icon}</div>
+      <div style="font-family:var(--display);font-size:1.2rem;font-weight:800;color:var(--fun-acc);margin:0.5rem 0;">${r.title}</div>
+      <div style="font-size:0.78rem;color:var(--muted);line-height:1.7;margin-bottom:0.8rem;">${r.desc}</div>
+      <div style="background:var(--s2);border-radius:8px;padding:0.8rem;font-size:0.78rem;color:var(--white);margin-bottom:0.8rem;"><strong style="color:var(--fun-acc);">Your Plan:</strong> ${r.tips}</div>
+      <button class="btn btn-sm" style="background:var(--fun-acc);color:#000;" onclick="btQ=0;btAnswers=[];renderBTQuiz()">Retake →</button>
+    </div>`;
+}
+
+function renderFAQuiz(){
+  if(faQ>=faQuestions.length){showFAResult();return;}
+  const q=faQuestions[faQ];
+  document.getElementById('faFill').style.width=((faQ/faQuestions.length)*100)+'%';
+  document.getElementById('faContent').innerHTML=`
+    <div style="font-family:var(--display);font-size:1.1rem;font-weight:700;margin-bottom:1rem;line-height:1.4;">${q.q}</div>
+    ${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="faAnswer(${i})">${o}</button>`).join('')}
+    <div style="font-size:0.72rem;color:var(--muted);margin-top:0.5rem;">Question ${faQ+1} of ${faQuestions.length}</div>`;
+}
+
+function faAnswer(i){
+  faAnswers.push(faQuestions[faQ].scores[i]);faQ++;renderFAQuiz();
+}
+
+function showFAResult(){
+  const total=faAnswers.reduce((s,a)=>s+a,0);
+  const actualAge=16;
+  const fitnessAge=actualAge+Math.round(total/6);
+  const diff=fitnessAge-actualAge;
+  let verdict,color,advice;
+  if(diff<=0){verdict='Your body is younger than your age!';color='#00FF87';advice='You are living a very healthy lifestyle. Your habits are keeping your body biologically younger. Keep it up — these habits compound over time.';}
+  else if(diff<=5){verdict='Your fitness age is slightly above your real age';color='#FFD700';advice='You are doing okay but have room to improve. Focus on sleep quality, drinking more water and adding 2-3 more workout days per week.';}
+  else{verdict='Your body is aging faster than it should';color='#FF6B35';advice='Your current habits are putting wear and tear on your body. The good news: fitness age is reversible. 3 months of consistent sleep, exercise and nutrition can take 5-7 years off your fitness age.';}
+  document.getElementById('faFill').style.width='100%';
+  document.getElementById('faContent').innerHTML=`
+    <div style="text-align:center;padding:1rem 0;">
+      <div style="font-family:var(--display);font-size:3.5rem;font-weight:900;color:${color};">${fitnessAge}</div>
+      <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.5rem;">Your Fitness Age</div>
+      <div style="font-weight:700;color:${color};margin-bottom:0.7rem;font-size:0.9rem;">${verdict}</div>
+      <div style="font-size:0.78rem;color:var(--muted);line-height:1.7;margin-bottom:0.8rem;">${advice}</div>
+      <button class="btn btn-sm" style="background:var(--fun-acc);color:#000;" onclick="faQ=0;faAnswers=[];renderFAQuiz()">Retake →</button>
+    </div>`;
+}
+
+const myths=[
+  {myth:'You need to feel sore after every workout',truth:'Muscle soreness (DOMS) means your muscles were challenged, but it is NOT a measure of workout effectiveness. As you get fitter, you will feel less sore for the same workout — that is progress, not regression.',label:'MYTH'},
+  {myth:'Doing crunches will give you a six-pack',truth:'Six-packs are made in the kitchen. Abs are visible at low body fat percentage (under 12% for men). You can have the strongest abs in the world and they will be hidden under fat. Diet is 80% of the equation.',label:'MYTH'},
+  {myth:'Lifting weights will make you bulky',truth:'Building significant muscle mass takes years of consistent heavy training and a large calorie surplus. Recreational weight training makes you lean and toned, not bulky. Even professional bodybuilders struggle to gain 1-2kg of muscle per month.',label:'MYTH'},
+  {myth:'You should work out every single day',truth:'Muscles grow during rest, not during exercise. Training breaks down muscle fibers — sleep and rest days rebuild them bigger and stronger. 4-5 days is optimal for most people. Overtraining causes injury and stalls progress.',label:'MYTH'},
+  {myth:'Stretching before exercise prevents injury',truth:'Static stretching (holding stretches) before exercise can actually reduce strength and increase injury risk. Warm up with light cardio and dynamic movements instead. Save static stretching for after your workout.',label:'MYTH'},
+  {myth:'Eating fat makes you fat',truth:'Dietary fat does not directly become body fat. Excess calories from ANY source — fat, carbs, or protein — cause fat gain. Healthy fats from almonds, peanuts and eggs are essential for hormones and brain function.',label:'MYTH'},
+  {myth:'More sweat means a better workout',truth:'Sweating is your body\'s cooling system — it depends on temperature, humidity and individual physiology. A person in an air-conditioned gym lifting heavy burns more calories than someone sweating buckets doing nothing intense.',label:'MYTH'},
+  {myth:'Protein supplements are necessary to build muscle',truth:'Whole food protein (chicken, paneer, dal, eggs) is just as effective as protein powder. Supplements are convenient but not necessary. Most Indians can meet protein needs through dal, paneer, eggs and curd without spending money on supplements.',label:'MYTH'},
+];
+
+function renderMyths(){
+  document.getElementById('mythGrid').innerHTML=myths.map(m=>`
+    <div class="myth-card">
+      <div class="myth-label" style="color:#FF3B8B;">❌ ${m.label}</div>
+      <div class="myth-text">"${m.myth}"</div>
+      <div class="myth-truth">✅ <strong style="color:var(--white);">Truth:</strong> ${m.truth}</div>
+    </div>`).join('');
+}
+
+// ── INFO / GUIDES ────────────────────────────────────────────
+const guides=[
+  {icon:'😴',title:'Sleep & Recovery Guide',body:'Sleep is when muscles grow, fat is burned, and performance improves. 8-10 hours for teens. Same bedtime every night. No screens 30 min before bed. Sleep in a cool, dark room. Missing 1 hour of sleep reduces strength by ~8% and reaction time by ~12%. Cricket players: Virat Kohli famously sleeps 8 hours minimum.'},
+  {icon:'💊',title:'Supplements Guide (India)',body:'What you actually need: Creatine (₹800/mo) — most researched supplement, proven 5-10% strength increase. Whey Protein (₹1500-3000/mo) — convenient but not necessary. Vitamin D3 — most Indians are deficient. What to avoid: Fat burners (dangerous), Testosterone boosters for teens (harmful to development), Most pre-workouts (excessive caffeine).'},
+  {icon:'🦵',title:'Injury Prevention Guide',body:'Warm up always — 10 minutes of dynamic movement. Never skip cool-down stretches. Increase weights by max 5% per week (progressive overload). If something hurts sharply — stop immediately. Muscle soreness is okay. Joint pain is not. Sleep enough — most injuries happen when fatigued. For cricket: rotator cuff exercises are non-negotiable for bowlers.'},
+  {icon:'🧠',title:'Mental Fitness',body:'Fitness is 80% mental. Consistency beats intensity every time. Missing one workout is fine — missing three in a row breaks the habit. Pre-commit: schedule workouts like classes. Use the 2-minute rule — just start for 2 minutes. Track progress visually. Find a training partner. Remember: Motivation is unreliable. Systems and habits are everything.'},
+  {icon:'🏏',title:'Cricket Fitness Explained',body:'Modern cricket demands: Speed (fielding), Explosive power (hitting), Endurance (bowling long spells), Flexibility (preventing injury). Virat Kohli trains: Core (daily), Functional strength (not bodybuilding), Sprint training, Yoga for flexibility and focus. Jasprit Bumrah: Unusual action requires exceptional core stability and hip flexibility. Most Indian players now have personal strength and conditioning coaches.'},
+  {icon:'🎉',title:'Festive Season Fitness',body:'Diwali, Holi, Eid — Indian festivals are calorie-dense. Strategy: Do not restrict at parties — eat mindfully. Increase exercise 2-3 days before big events. A single high-calorie day does not ruin progress — only consistent weeks do. 20-min morning walk every day of the festival season. Drink water between sweets. Dance at celebrations — it counts as cardio.'},
+  {icon:'⚖️',title:'Realistic Expectations',body:'Natural muscle gain: 1-2kg per month maximum for beginners, 0.5kg for intermediate. Fat loss: 0.5-1kg per week is sustainable and healthy. Faster means muscle loss. Visible abs: Requires 3-12 months depending on starting point. Strength: Beginners gain rapidly — enjoy the beginner gains. They slow down after 6 months. India-specific: Most Indian diets are carb-heavy. Adding protein sources is the single biggest dietary change you can make.'},
+  {icon:'🌞',title:'Morning Routine Guide',body:'The best morning fitness routine for teens: Wake up, drink 2 glasses water. 5 min stretching or yoga (Cat-Cow, Child\'s Pose, Downward Dog). 10 min walk or light jog outside. Eat breakfast within 1 hour of waking. This 20-minute morning routine, done consistently, has more impact on your health than 1 hour in the gym once a week. Sunlight in the morning resets your circadian rhythm — critical for sleep quality.'},
+];
+
+function initInfo(){
+  document.getElementById('infoGrid').innerHTML=guides.map(g=>`
+    <div class="info-card">
+      <div class="info-icon">${g.icon}</div>
+      <div class="info-title">${g.title}</div>
+      <div class="info-body">${g.body}</div>
+    </div>`).join('');
+}
+
+// INIT
+window.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('weight-date') && (document.getElementById('weight-date').valueAsDate=new Date());
+  setCursorColor('#00FF87');
+});
+</script>
+</body>
+</html>
